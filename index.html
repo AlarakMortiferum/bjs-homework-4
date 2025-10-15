@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашнее задание 3 - Массивы</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        .task {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        .test-results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #34495e;
+            color: white;
+            border-radius: 8px;
+        }
+        .code-example {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Нетология</h1>
+    <h2>Домашнее задание к лекции 3. «Массивы»</h2>
+
+    <div class="task">
+        <h3>Задача №1 - Сравнить массивы</h3>
+        <p>Функция compareArrays(arr1, arr2) сравнивает значения двух массивов с помощью функции высшего порядка.</p>
+
+        <div class="code-example">
+            <strong>Примеры:</strong><br>
+            [1,2,3] == [1,2,3] → true<br>
+            [1, 2], [1, 2, 3] → false<br>
+            [1, 2, 3] == [3, 2, 1] → false<br>
+            [8, 9, 5, 4], [8, 9, 5, 4, 8, 3, 5] → false
+        </div>
+
+        <pre><code>function compareArrays(arr1, arr2) {
+  if (arr1.length !== arr2.length) {
+    return false;
+  }
+
+  return arr1.every((element, index) => element === arr2[index]);
+}</code></pre>
+    </div>
+
+    <div class="task">
+        <h3>Задача №2 - Получение среднего возраста пользователей одного пола</h3>
+        <p>Функция getUsersNamesInAgeRange(users, gender) возвращает среднее значение возраста пользователей одного пола.</p>
+
+        <div class="code-example">
+            <strong>Примеры:</strong><br>
+            Средний возраст мужчин → 32<br>
+            Средний возраст женщин → 27.4<br>
+            Средний возраст мужчин пустого массива → 0<br>
+            Средний возраст несуществующего пола → 0
+        </div>
+
+        <pre><code>function getUsersNamesInAgeRange(users, gender) {
+  if (!users || users.length === 0) {
+    return 0;
+  }
+
+  const filteredUsers = users.filter(user => user.gender === gender);
+
+  if (filteredUsers.length === 0) {
+    return 0;
+  }
+
+  const totalAge = filteredUsers.reduce((sum, user) => sum + user.age, 0);
+  const averageAge = totalAge / filteredUsers.length;
+
+  return averageAge;
+}</code></pre>
+    </div>
+
+    <div class="test-results">
+        <h3>Тестирование функций</h3>
+        <div id="testResults"></div>
+        <button onclick="runTests()">Запустить тесты</button>
+    </div>
+</div>
+
+<script src="task.js"></script>
+<script>
+    function runTests() {
+        const testResults = document.getElementById('testResults');
+        testResults.innerHTML = '';
+
+        // Тесты для задачи 1
+        const test1 = compareArrays([1, 2, 3], [1, 2, 3]);
+        const test2 = compareArrays([1, 2], [1, 2, 3]);
+        const test3 = compareArrays([1, 2, 3], [3, 2, 1]);
+        const test4 = compareArrays([8, 9, 5, 4], [8, 9, 5, 4, 8, 3, 5]);
+        const test5 = compareArrays([8, 1, 2], [8, 1, 2]);
+
+        // Тесты для задачи 2
+        const people = [
+            {firstName: "Александр", secondName: "Карпов", age: 17, gender: "мужской"},
+            {firstName: "Егор", secondName: "Морозов", age: 21, gender: "мужской"},
+            {firstName: "Мелисса", secondName: "Леонова", age: 40, gender: "женский"},
+            {firstName: "Мелания", secondName: "Савельева", age: 37, gender: "женский"},
+            {firstName: "Мария", secondName: "Овчинникова", age: 18, gender: "женский"},
+            {firstName: "Марьяна", secondName: "Котова", age: 17, gender: "женский"},
+            {firstName: "Фёдор", secondName: "Селезнев", age: 50, gender: "мужской"},
+            {firstName: "Георгий", secondName: "Петров", age: 35, gender: "мужской"},
+            {firstName: "Даниил", secondName: "Андреев", age: 49, gender: "мужской"},
+            {firstName: "Дарья", secondName: "Савельева", age: 25, gender: "женский"},
+            {firstName: "Михаил", secondName: "Шаров", age: 22, gender: "мужской"},
+            {firstName: "Владислав", secondName: "Давыдов", age: 40, gender: "мужской"},
+            {firstName: "Илья", secondName: "Казаков", age: 35, gender: "мужской"},
+            {firstName: "Евгений", secondName: "Кузьмин", age: 19, gender: "мужской"},
+        ];
+
+        const test6 = getUsersNamesInAgeRange(people, "мужской");
+        const test7 = getUsersNamesInAgeRange(people, "женский");
+        const test8 = getUsersNamesInAgeRange([], "женский");
+        const test9 = getUsersNamesInAgeRange(people, "инопланетянин");
+
+        // Вывод результатов
+        const results = [
+            { name: 'compareArrays([1,2,3], [1,2,3])', result: test1, expected: true },
+            { name: 'compareArrays([1,2], [1,2,3])', result: test2, expected: false },
+            { name: 'compareArrays([1,2,3], [3,2,1])', result: test3, expected: false },
+            { name: 'compareArrays([8,9,5,4], [8,9,5,4,8,3,5])', result: test4, expected: false },
+            { name: 'compareArrays([8,1,2], [8,1,2])', result: test5, expected: true },
+            { name: 'getUsersNamesInAgeRange(people, "мужской")', result: test6, expected: 32 },
+            { name: 'getUsersNamesInAgeRange(people, "женский")', result: test7, expected: 27.4 },
+            { name: 'getUsersNamesInAgeRange([], "женский")', result: test8, expected: 0 },
+            { name: 'getUsersNamesInAgeRange(people, "инопланетянин")', result: test9, expected: 0 }
+        ];
+
+        results.forEach(test => {
+            const div = document.createElement('div');
+            const isSuccess = test.result === test.expected;
+            div.innerHTML = `${test.name} → <span class="${isSuccess ? 'success' : 'error'}">${test.result}</span> (ожидалось: ${test.expected})`;
+            testResults.appendChild(div);
+        });
+    }
+
+    // Автозапуск тестов при загрузке
+    document.addEventListener('DOMContentLoaded', runTests);
+</script>
+</body>
+</html>
